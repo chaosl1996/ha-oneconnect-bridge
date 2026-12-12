@@ -1044,6 +1044,16 @@ class CloudM2MClient:
         if message.code == COAP_POST and path == [".sys", "event"]:
             self._dispatch_cloud_event(message)
             return True
+        if message.code == COAP_POST and path == [".sys", "delDevice"]:
+            # 云端异步下发“子设备已删除”通知（常见于 batchDelDevices 之后），
+            # 不属于任何请求的响应；直接消费，避免误报 unmatched response。
+            self.trace.record(
+                "cloud_del_device_notification",
+                token_length=len(message.token),
+                wire_length=len(response_wire),
+            )
+            _LOGGER.debug("Cloud reported a removed child device (delDevice)")
+            return True
         if self._handle_online_message(message, response_wire):
             return True
         return self._consume_heartbeat_response(message)

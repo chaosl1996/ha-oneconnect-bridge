@@ -1,0 +1,11 @@
+start_pairing:
+  name: Start pairing
+  description: Start pairing a OneConnect gateway with Huawei Smart Life.
+  fields:
+    serial:
+      name: Serial number
+      description: Serial number of the gateway to pair.
+      required: true
+      example: "0FFCFB3E4B211773"
+      selector:
+        text:

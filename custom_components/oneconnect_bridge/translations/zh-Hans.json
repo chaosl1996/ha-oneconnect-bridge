@@ -84,6 +84,18 @@
       }
     }
   },
+  "services": {
+    "start_pairing": {
+      "name": "开始配对",
+      "description": "开始将 OneConnect 网关与华为智慧生活配对。",
+      "fields": {
+        "serial": {
+          "name": "序列号",
+          "description": "要配对的网关序列号。"
+        }
+      }
+    }
+  },
   "exceptions": {
     "gateway_limit": {
       "message": "已达到最多 {limit} 个独立网关实例。"
